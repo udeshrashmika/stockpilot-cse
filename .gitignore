@@ -45,3 +45,7 @@ Thumbs.db
 **/.claude/
 **/.windsurf/
 **/skills-lock.json
+
+# AI assistant instruction files
+**/AGENTS.md
+**/CLAUDE.md
