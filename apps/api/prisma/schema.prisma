@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TransactionType {
+  BUY
+  SELL
+  DIVIDEND
+  BONUS
+  RIGHTS
+  SPLIT
+}
+
+model User {
+  id               String      @id @default(cuid())
+  email            String      @unique
+  passwordHash     String
+  refreshTokenHash String?
+  firstName        String?
+  lastName         String?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  portfolios       Portfolio[]
+  watchlists       Watchlist[]
+}
+
+model Portfolio {
+  id           String        @id @default(cuid())
+  name         String
+  description  String?
+  currency     String        @default("LKR")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  transactions Transaction[]
+}
+
+model Security {
+  id           String          @id @default(cuid())
+  symbol       String          @unique
+  companyName  String
+  sector       String?
+  isActive     Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  transactions Transaction[]
+  watchlistItems WatchlistItem[]
+}
+
+model Transaction {
+  id           String          @id @default(cuid())
+  type         TransactionType
+  quantity     Decimal         @db.Decimal(18, 4)
+  price        Decimal         @db.Decimal(18, 4)
+  fees         Decimal         @default(0) @db.Decimal(18, 4)
+  tradeDate    DateTime
+  notes        String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  portfolioId  String
+  portfolio    Portfolio       @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+
+  securityId   String
+  security     Security        @relation(fields: [securityId], references: [id], onDelete: Restrict)
+}
+
+model Watchlist {
+  id           String          @id @default(cuid())
+  name         String
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  userId       String
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  items        WatchlistItem[]
+}
+
+model WatchlistItem {
+  id           String      @id @default(cuid())
+  targetPrice  Decimal?    @db.Decimal(18, 4)
+  stopPrice    Decimal?    @db.Decimal(18, 4)
+  notes        String?
+  createdAt    DateTime    @default(now())
+
+  watchlistId  String
+  watchlist    Watchlist   @relation(fields: [watchlistId], references: [id], onDelete: Cascade)
+
+  securityId   String
+  security     Security    @relation(fields: [securityId], references: [id], onDelete: Cascade)
+
+  @@unique([watchlistId, securityId])
+}
