@@ -8,6 +8,7 @@ import { HealthModule } from './health/health.module';
 import { PortfoliosModule } from './portfolios/portfolios.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { SecuritiesModule } from './securities/securities.module';
+import { TransactionsModule } from './transactions/transactions.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
@@ -21,6 +22,7 @@ import { UsersModule } from './users/users.module';
     HealthModule,
     PortfoliosModule,
     SecuritiesModule,
+    TransactionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
