@@ -38,7 +38,7 @@ model Portfolio {
   updatedAt   DateTime @updatedAt
 
   userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   transactions Transaction[]
 
@@ -56,6 +56,7 @@ model Security {
 
   transactions   Transaction[]
   watchlistItems WatchlistItem[]
+  marketPrices   MarketPrice[]
 }
 
 model Transaction {
@@ -87,7 +88,7 @@ model Watchlist {
   updatedAt DateTime @updatedAt
 
   userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   items WatchlistItem[]
 
@@ -109,4 +110,22 @@ model WatchlistItem {
 
   @@unique([watchlistId, securityId])
   @@index([securityId])
+}
+
+model MarketPrice {
+  id            String   @id @default(cuid())
+  lastPrice     Decimal  @db.Decimal(18, 4)
+  previousClose Decimal? @db.Decimal(18, 4)
+  source        String   @default("MANUAL")
+  asOf          DateTime
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  securityId String
+  security   Security @relation(fields: [securityId], references: [id], onDelete: Cascade)
+
+  @@unique([securityId, asOf])
+  @@index([securityId])
+  @@index([asOf])
+  @@index([securityId, asOf])
 }

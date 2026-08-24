@@ -11,6 +11,7 @@ import { SecuritiesModule } from './securities/securities.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { UsersModule } from './users/users.module';
 import { AnalyticsModule } from './analytics/analytics.module';
+import { MarketDataModule } from './market-data/market-data.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { AnalyticsModule } from './analytics/analytics.module';
     SecuritiesModule,
     TransactionsModule,
     AnalyticsModule,
+    MarketDataModule,
   ],
   controllers: [AppController],
   providers: [AppService],
