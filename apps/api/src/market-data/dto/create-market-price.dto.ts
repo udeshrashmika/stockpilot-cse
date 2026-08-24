@@ -4,15 +4,16 @@ import {
   IsOptional,
   IsPositive,
   IsString,
+  MaxLength,
 } from 'class-validator';
 
 export class CreateMarketPriceDto {
   @IsString()
-  securityId: string;
+  securityId!: string;
 
   @IsNumber()
   @IsPositive()
-  lastPrice: number;
+  lastPrice!: number;
 
   @IsOptional()
   @IsNumber()
@@ -21,8 +22,9 @@ export class CreateMarketPriceDto {
 
   @IsOptional()
   @IsString()
+  @MaxLength(100)
   source?: string;
 
   @IsDateString()
-  asOf: string;
+  asOf!: string;
 }

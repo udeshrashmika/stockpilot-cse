@@ -12,6 +12,7 @@ import { TransactionsModule } from './transactions/transactions.module';
 import { UsersModule } from './users/users.module';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { MarketDataModule } from './market-data/market-data.module';
+import { WatchlistsModule } from './watchlists/watchlists.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { MarketDataModule } from './market-data/market-data.module';
     TransactionsModule,
     AnalyticsModule,
     MarketDataModule,
+    WatchlistsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
