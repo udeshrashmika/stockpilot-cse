@@ -10,6 +10,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { SecuritiesModule } from './securities/securities.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { UsersModule } from './users/users.module';
+import { AnalyticsModule } from './analytics/analytics.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { UsersModule } from './users/users.module';
     PortfoliosModule,
     SecuritiesModule,
     TransactionsModule,
+    AnalyticsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
